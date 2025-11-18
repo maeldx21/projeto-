@@ -1,0 +1,34 @@
+{% extends 'app/base.html' %}
+
+{% block title %}Produtos de Tecnologia{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Produtos de Tecnologia</h1>
+
+<div class="row">
+    {% for produto in produtos %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            {% if produto.imagem %}
+            <img src="{{ produto.imagem.url }}" class="card-img-top" alt="{{ produto.nome }}" style="height: 200px; object-fit: cover;">
+            {% else %}
+            <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center" style="height: 200px;">
+                <span class="text-white">Sem imagem</span>
+            </div>
+            {% endif %}
+            <div class="card-body">
+                <h5 class="card-title">{{ produto.nome }}</h5>
+                <p class="card-text text-success fw-bold">R$ {{ produto.preco }}</p>
+                <a href="{% url 'produto_detalhe' produto.pk %}" class="btn btn-primary">Ver Detalhes</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-info">
+            <p class="mb-0">Nenhum produto de tecnologia disponível no momento.</p>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
